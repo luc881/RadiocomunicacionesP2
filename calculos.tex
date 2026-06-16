@@ -1,0 +1,601 @@
+% =====================================================================
+%  CONTENIDO: CALCULOS DEL ENLACE PUNTO A PUNTO DE MICROONDAS
+%  Escenario: Torre Altus (Santa Fe) -> Torre Mayor (Reforma, CDMX)
+%  Distancia medida en Google Earth: 10.83 km
+%  Equipo: Ubiquiti airFiber AF-5XHD + antena AF-5G30-S45 (30 dBi)
+%  (La portada y el indice estan en main.tex)
+% =====================================================================
+\newpage
+%% ===========================================================================
+\section{Par\'ametros de dise\~no del enlace}
+%% ===========================================================================
+
+\enunciado[Escenario real medido]{
+Se eval\'ua un enlace dedicado \textbf{Punto a Punto (PtP)} de microondas entre
+\textbf{Torre Altus} (Bosques de las Lomas, Santa Fe --- zona alta, $\sim$174\,m de
+altura, terreno $\sim$2\,512\,m) y \textbf{Torre Mayor} (Paseo de la Reforma ---
+zona baja, $\sim$225\,m de altura, terreno $\sim$2\,240\,m), separadas
+\textbf{10.83\,km} seg\'un medici\'on directa en Google Earth (heading
+$63.22^\circ$). El sentido alto$\rightarrow$bajo y las grandes alturas de antena
+favorecen la L\'inea de Vista. Se trabaja en la banda libre de \textbf{5.8\,GHz}
+con equipo \textbf{Ubiquiti airFiber AF-5XHD}.}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}\centering
+  \includegraphics[width=\textwidth]{torres}\\
+  {\small \textbf{Torre Altus} (Santa Fe) --- transmisor (174\,m)}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering
+  \includegraphics[width=\textwidth]{torres2}\\
+  {\small \textbf{Torre Mayor} (Reforma) --- receptor (225\,m)}
+\end{minipage}
+\caption{Vista desde Google Earth de los dos extremos del enlace evaluado.}
+\end{figure}
+\interpretacion[Nota de dise\~no]{
+La potencia m\'axima del AF-5XHD es $29$\,dBm, pero la hoja de datos sugiere
+operar a $\sim$22\,dBm en $256$QAM para mantener la se\~nal limpia. La PIRE
+(EIRP) resultante es $P_{tx}+G_{tx}=52$\,dBm, que debe verificarse contra los
+l\'imites del IFT para enlaces fijos en $5.8$\,GHz. La sensibilidad
+$-65$\,dBm corresponde a $256$QAM con canal de $40$\,MHz ($\approx$875\,Mbps
+agregados).}
+\vspace{6pt}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\centering}m{2.2cm}>{\raggedright}m{6.5cm}>{\centering\arraybackslash}m{4cm}}
+\toprule
+\rowcolor{azulprin}
+\color{white}\textbf{S\'imbolo} &
+\color{white}\textbf{Par\'ametro} &
+\color{white}\textbf{Valor} \\
+\midrule
+$d$      & Distancia total del enlace (Google Earth)  & $10.83$\,km \\
+\rowcolor{grisclaro}
+$f$      & Frecuencia de operaci\'on       & $5.8$\,GHz $(5800$\,MHz$)$ \\
+$P_{tx}$ & Potencia de transmisi\'on       & $22$\,dBm \\
+\rowcolor{grisclaro}
+$G_{tx}$ & Ganancia antena transmisora (Torre Altus) & $30$\,dBi \\
+$G_{rx}$ & Ganancia antena receptora (Torre Mayor)   & $30$\,dBi \\
+\rowcolor{grisclaro}
+$L_{c}$  & P\'erdidas en cables/conectores & $1$\,dB \\
+$S_{rx}$ & Sensibilidad del receptor       & $-65$\,dBm \\
+\rowcolor{grisclaro}
+$BW$     & Ancho de banda de canal         & $40$\,MHz \\
+         & Modulaci\'on de dise\~no        & $256$QAM $(8\times)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+
+
+%% ===========================================================================
+\section{Especificaciones del Hardware}
+%% ===========================================================================
+
+\subsection{Radio: Ubiquiti airFiber AF-5XHD}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.42\textwidth]{hardware1}
+\caption{Radio Ubiquiti airFiber AF-5XHD --- unidad utilizada en ambos extremos del enlace.}
+\end{figure}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\raggedright}m{5cm}>{\centering\arraybackslash}m{8cm}}
+\toprule
+\rowcolor{azulprin}
+\color{white}\textbf{Caracter\'istica} & \color{white}\textbf{Valor} \\
+\midrule
+Modelo & AF-5XHD \\
+\rowcolor{grisclaro}
+Banda de frecuencia & $4.8$--$6.2$\,GHz (banda libre $5.8$\,GHz) \\
+Potencia TX m\'ax.~(conducida) & $29$\,dBm \\
+\rowcolor{grisclaro}
+Modulaci\'on adaptativa & QPSK a 4096QAM \\
+Sensibilidad Rx (256QAM / 40\,MHz) & $-65$\,dBm \\
+\rowcolor{grisclaro}
+Sensibilidad Rx (m\'ax.~robusta) & $-90$\,dBm (\textonehalf~QPSK xRT) \\
+Rendimiento real m\'ax. & $1.34$\,Gbps \\
+\rowcolor{grisclaro}
+Ancho de canal & 10 / 20 / 40 / 80 / 100\,MHz (seleccionable) \\
+Alcance m\'aximo & $100$\,km \\
+\rowcolor{grisclaro}
+Latencia & $1.5$--$3.5$\,ms \\
+Sincron\'ia GPS & S\'i (previene interferencia en colocalización) \\
+\rowcolor{grisclaro}
+Cifrado & AES-256 \\
+Puertos Ethernet & $2\times$ Gigabit (redundancia PoE) \\
+\rowcolor{grisclaro}
+Protección & IP67 (kit incluido) \\
+Temperatura de operación & $-40$ a $55$\,\textdegree{}C \\
+\rowcolor{grisclaro}
+Dimensiones / Peso & $224\times82\times48$\,mm / $0.35$\,kg \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Antena: Ubiquiti airFiber X AF-5G30-S45}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.42\textwidth]{hardware2}
+\caption{Antena Ubiquiti AF-5G30-S45 --- plato parab\'olico $30$\,dBi, polarizaci\'on inclinada $45^\circ$.}
+\end{figure}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\raggedright}m{5cm}>{\centering\arraybackslash}m{8cm}}
+\toprule
+\rowcolor{azulprin}
+\color{white}\textbf{Caracter\'istica} & \color{white}\textbf{Valor} \\
+\midrule
+Modelo & AF-5G30-S45 \\
+\rowcolor{grisclaro}
+Rango de frecuencia & $5.1$--$5.9$\,GHz \\
+Ganancia & $30$\,dBi \\
+\rowcolor{grisclaro}
+Polarizaci\'on & Doble lineal cruzada (Slant $45^\circ$) \\
+Ancho de haz ($3$\,dB) & $5.8^\circ$ \\
+\rowcolor{grisclaro}
+Raz\'on F/B & $30$\,dB \\
+VSWR m\'ax. & $1.6:1$ \\
+\rowcolor{grisclaro}
+Aislamiento cross-pol & $35$\,dB m\'in. \\
+Resistencia al viento & $200$\,km/h \\
+\rowcolor{grisclaro}
+Dimensiones & $650\times650\times386$\,mm \\
+Peso (con montaje) & $7.4$\,kg \\
+\rowcolor{grisclaro}
+Montaje incluido & Poste universal + soporte radio + jumpers IP \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\interpretacion[Relaci\'on antena--radio]{
+La antena AF-5G30-S45 se monta directamente sobre el radio AF-5XHD sin herramientas
+ni cables intermedios: el radio se enclava en el soporte integrado de la antena,
+minimizando las p\'erdidas de cable (por eso usamos $L_c=1$\,dB en los c\'alculos).
+La polarizaci\'on inclinada $45^\circ$ (Slant) mejora la inmunidad al ruido en entornos
+urbanos saturados como el corredor Reforma--Santa Fe de la CDMX.}
+
+%% ===========================================================================
+\section{P\'erdida en el espacio libre (FSPL)}
+%% ===========================================================================
+
+La \emph{Free Space Path Loss} es la atenuaci\'on que sufre la se\~nal solo por
+viajar por el aire en condiciones ideales (sin obst\'aculos). Depende
+\'unicamente de la distancia y la frecuencia:
+
+\formula{L_{FSPL} = 32.45 + 20\log_{10}(d_{\mathrm{km}}) + 20\log_{10}(f_{\mathrm{MHz}})}
+
+\noindent Sustituyendo $d = 10.83$\,km y $f = 5800$\,MHz:
+
+\begin{align*}
+L_{FSPL} &= 32.45 + 20\log_{10}(10.83) + 20\log_{10}(5800) \\
+         &= 32.45 + 20(1.0346) + 20(3.7634) \\
+         &= 32.45 + 20.69 + 75.27
+\end{align*}
+
+\resultado[$L_{FSPL}$ -- P\'erdida en espacio libre]{
+\[ L_{FSPL} = 128.41\ \text{dB} \]}
+
+%% ===========================================================================
+\section{Potencia recibida (Link Budget)}
+%% ===========================================================================
+
+El balance de potencia suma las ganancias y resta las p\'erdidas:
+
+\formula{P_{rx} = P_{tx} + G_{tx} + G_{rx} - L_{FSPL} - L_{c} - L_{lluvia}}
+
+\noindent Se eval\'uan los \textbf{tres escenarios clim\'aticos}. A $5.8$\,GHz la
+atenuaci\'on por lluvia es peque\~na; se usan valores representativos para
+$10.83$\,km de trayecto.
+
+\paragraph{Escenario 1 --- Cielo despejado ($L_{lluvia}=0$\,dB):}
+\formula{P_{rx} = 22 + 30 + 30 - 128.41 - 1 - 0 = -47.41\ \text{dBm}}
+
+\paragraph{Escenario 2 --- Lluvia moderada ($L_{lluvia}=0.5$\,dB):}
+\formula{P_{rx} = 22 + 30 + 30 - 128.41 - 1 - 0.5 = -47.91\ \text{dBm}}
+
+\paragraph{Escenario 3 --- Lluvia intensa ($L_{lluvia}=2.5$\,dB):}
+\formula{P_{rx} = 22 + 30 + 30 - 128.41 - 1 - 2.5 = -49.91\ \text{dBm}}
+
+\resultado[Potencia recibida por escenario]{
+\[ P_{rx}^{\text{desp.}} = -47.41\ \text{dBm} \qquad
+   P_{rx}^{\text{mod.}}  = -47.91\ \text{dBm} \qquad
+   P_{rx}^{\text{int.}}  = -49.91\ \text{dBm} \]}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=13cm, height=7cm,
+  xlabel={Distancia (km)},
+  ylabel={$P_{rx}$ (dBm)},
+  title={Potencia recibida vs.\ distancia ($5.8$\,GHz, cielo despejado)},
+  title style={font=\small\bfseries\color{azulprin}},
+  grid=major, grid style={dashed,gray!40},
+  xmin=1, xmax=50, ymin=-72, ymax=-22,
+  legend pos=north east, legend style={font=\tiny},
+]
+\addplot[azulmedio, very thick, samples=120, domain=1:50]
+  {-26.72 - 20*ln(x)/ln(10)};
+\addlegendentry{$P_{rx}(d)$}
+\addplot[ambar, very thick, dashed] coordinates {(1,-65)(50,-65)};
+\addlegendentry{Sensibilidad $-65$\,dBm}
+\addplot[verdeprin, only marks, mark=*, mark size=2.5pt]
+  coordinates {(10.83,-47.41)};
+\addlegendentry{Enlace (10.83\,km)}
+\node[font=\tiny, color=verdeprin, anchor=south west] at (axis cs:10.83,-47.41) {$-47.41$\,dBm};
+\end{axis}
+\end{tikzpicture}
+\caption{La potencia recibida cae de forma logar\'itmica con la distancia. El enlace de $10.83$\,km opera muy por encima del umbral de sensibilidad.}
+\end{figure}
+
+\interpretacion[Potencia recibida]{
+En los tres escenarios $P_{rx}$ queda muy por encima de la sensibilidad
+$S_{rx}=-65$\,dBm, por lo que el enlace es \textbf{viable}. La gr\'afica
+muestra que, te\'oricamente, el enlace cerrar\'ia hasta $\sim$80\,km antes de
+alcanzar el umbral (ignorando Fresnel y lluvia), consistente con el alcance de
+$100$\,km que declara el fabricante en modulaciones m\'as robustas.}
+
+%% ===========================================================================
+\section{Margen de desvanecimiento (Fade Margin)}
+%% ===========================================================================
+
+El margen de desvanecimiento es el ``colch\'on'' de seguridad:
+
+\formula{M_{fade} = P_{rx} - S_{rx}}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\raggedright}m{4cm}>{\centering}m{3cm}>{\centering}m{3cm}>{\centering\arraybackslash}m{3cm}}
+\toprule
+\rowcolor{azulprin}
+\color{white}\textbf{Escenario} &
+\color{white}$P_{rx}$ (dBm) &
+\color{white}$S_{rx}$ (dBm) &
+\color{white}$M_{fade}$ (dB) \\
+\midrule
+Despejado       & $-47.41$ & $-65$ & $17.59$ \\
+\rowcolor{grisclaro}
+Lluvia moderada & $-47.91$ & $-65$ & $17.09$ \\
+Lluvia intensa  & $-49.91$ & $-65$ & $15.09$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11cm, height=6.5cm,
+  ybar, bar width=0.9cm,
+  symbolic x coords={Despejado, Moderada, Intensa},
+  xtick=data,
+  nodes near coords, nodes near coords style={font=\small\color{azulprin}},
+  ylabel={Margen de desvanecimiento (dB)},
+  title={Margen de desvanecimiento por escenario clim\'atico},
+  title style={font=\small\bfseries\color{azulprin}},
+  ymin=0, ymax=21,
+  grid=major, grid style={dashed,gray!40},
+  enlarge x limits=0.3,
+]
+\addplot[fill=azulmedio!80, draw=azulprin]
+  coordinates {(Despejado,17.59)(Moderada,17.09)(Intensa,15.09)};
+\addplot[ambar, very thick, dashed, sharp plot, update limits=false]
+  coordinates {(Despejado,15)(Intensa,15)};
+\node[font=\tiny, color=ambar, anchor=south west] at (axis cs:Despejado,15) {Meta $\geq 15$\,dB};
+\end{axis}
+\end{tikzpicture}
+\caption{Los tres escenarios superan la meta de $15$\,dB. La lluvia intensa queda con $15.09$\,dB --- justo en el l\'imite aceptable.}
+\end{figure}
+
+\interpretacion[Margen de desvanecimiento]{
+La regla de oro pide $M_{fade}\geq 15$ a $20$\,dB para una disponibilidad del
+$99.99\%$. El enlace cumple en los tres escenarios, aunque la lluvia intensa
+($15.09$\,dB) queda en el l\'imite. Esto confirma que a $5.8$\,GHz la lluvia
+no es el factor cr\'itico; el reto real en la CDMX es el
+\textbf{ruido/interferencia} de fondo, mitigado con antenas direccionales de
+polarizaci\'on inclinada y sincron\'ia GPS.}
+
+%% ===========================================================================
+\section{Radio de la primera zona de Fresnel}
+%% ===========================================================================
+
+Su radio en cualquier punto del enlace es:
+
+\formula{r_1 = 17.32\sqrt{\dfrac{d_1\, d_2}{f\, d}}}
+
+\noindent El radio es \textbf{m\'aximo en el punto medio} ($d_1=d_2=5.415$\,km):
+
+\begin{align*}
+r_1 &= 17.32\sqrt{\frac{(5.415)(5.415)}{(5.8)(10.83)}}
+     = 17.32\sqrt{\frac{29.32}{62.81}}
+     = 17.32\sqrt{0.4668} \\
+    &= 17.32 \times 0.6832
+\end{align*}
+
+\resultado[$r_1$ -- Radio de la 1\textsuperscript{a} zona de Fresnel]{
+\[ r_1 = 11.83\ \text{m} \qquad\Rightarrow\qquad r_{60\%} = 0.6\times 11.83 = 7.10\ \text{m} \]}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[verdeprin!50, line width=1.5pt] (-0.5,-1.8) -- (10.5,-1.8);
+\draw[grismedio, line width=2pt] (0,-1.8) -- (0,0);
+\draw[grismedio, line width=2pt] (10,-1.8) -- (10,0);
+\fill[azulprin] (0,0) circle (3pt);
+\fill[azulprin] (10,0) circle (3pt);
+\draw[azulprin, thick, dashed] (0,0) -- (10,0);
+\draw[azulborde, very thick] (5,0) ellipse [x radius=5, y radius=1.2];
+\draw[verdeprin, {Stealth}-{Stealth}, thick] (5,0) -- (5,-1.2);
+\node[verdeprin, right, font=\small] at (5.05,-0.6) {$r_1 = 11.83$\,m};
+\fill[ambar!70] (7,-1.8) -- (7.4,-0.5) -- (7.8,-1.8) -- cycle;
+\node[ambar, font=\tiny, above] at (7.4,-0.5) {obst\'aculo};
+\node[above, font=\small] at (0,0.05) {A (Torre Altus)};
+\node[above, font=\small] at (10,0.05) {B (Torre Mayor)};
+\node[azulprin, font=\tiny, above] at (2.2,0.02) {L\'inea de vista};
+\end{tikzpicture}
+\caption{Primera zona de Fresnel. Se requiere despejar al menos $7.10$\,m en el punto medio. Radio Mobile confirm\'o un despeje de $17.9\,F_1$ (holgad\'isimo).}
+\end{figure}
+
+\interpretacion[Zona de Fresnel]{
+En el punto medio ($\sim$5.4\,km) se necesita un despeje vertical de al menos
+$7.10$\,m sobre cualquier obst\'aculo. Gracias a las alturas de antena de
+$174$\,m (Torre Altus) y $225$\,m (Torre Mayor), Radio Mobile confirm\'o un
+despeje de $\mathbf{17.9\,F_1}$ --- es decir, el camino libre es $17.9$ veces
+el radio m\'inimo requerido. La Zona de Fresnel est\'a completamente
+despejada.}
+
+%% ===========================================================================
+\section{An\'alisis de ingenier\'ia}
+%% ===========================================================================
+
+\subsection{Si se duplica la distancia}
+
+Duplicar la distancia agrega exactamente $20\log_{10}(2)\approx 6$\,dB de p\'erdida
+(la potencia se vuelve la cuarta parte):
+
+\formula{\Delta L = 20\log_{10}(2) = 6.02\ \text{dB}}
+
+\noindent Pasar de $10.83$ a $21.66$\,km reducir\'ia $P_{rx}$ en $\approx 6$\,dB,
+consumiendo casi todo el margen de lluvia intensa.
+
+\subsection{Si se modifica la frecuencia}
+
+Duplicar $f$ tambi\'en agrega $6.02$\,dB de FSPL y reduce el radio de Fresnel
+por $\sqrt{2}$. Las \textbf{frecuencias altas} se reservan para enlaces cortos
+de alta capacidad.
+
+\subsection{Comparaci\'on con antena de 34 dBi}
+
+La antena AF-5G34-S45 ($34$\,dBi) en ambos extremos aportaría
+$2\times(34-30)=8$\,dB adicionales, elevando el margen en cielo despejado
+a $\approx 25.6$\,dB --- \'util si la distancia o el ruido aumentaran.
+
+%% ===========================================================================
+\section{Simulaci\'on en Radio Mobile --- Tres escenarios clim\'aticos}
+%% ===========================================================================
+
+\enunciado[Metodolog\'ia de simulaci\'on]{
+Se utiliz\'o \textbf{Radio Mobile} (software VE2DBE) con el modelo
+\textbf{ITM (Irregular Terrain Model / Longley-Rice)}, datos de elevaci\'on
+\textbf{SRTM}, frecuencia $5800$\,MHz, antenas $30$\,dBi, $P_{tx}=22$\,dBm,
+sensibilidad $-65$\,dBm, p\'erdidas $1$\,dB, alturas $174$\,m (Torre Altus)
+y $225$\,m (Torre Mayor). Los tres escenarios se simularon variando el
+par\'ametro \textbf{\% of situations} (modo Spot): $70\%$ normal,
+$85\%$ lluvia moderada, $95\%$ lluvia intensa.}
+
+\subsection{Perfil de elevaci\'on}
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.55\textwidth]{radio_mobile_elevacion}
+  \caption{Mapa de elevaci\'on en Radio Mobile. Torre Altus (zona verde/amarilla, alta)
+           y Torre Mayor (zona azul, baja) sobre el terreno SRTM de la CDMX.}
+\end{figure}
+
+El perfil confirm\'o la ca\'ida continua de $\sim$350\,m de Torre Altus
+hacia Torre Mayor, con la l\'inea de vista completamente libre en los tres
+escenarios. La geometr\'ia no cambia entre escenarios --- solo var\'ia la
+estad\'istica de propagaci\'on atmosf\'erica.
+
+\subsection{Resultados por escenario clim\'atico}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{>{\raggedright}m{3.8cm}>{\centering}m{1.6cm}>{\centering}m{2.1cm}>{\centering}m{2.1cm}>{\centering}m{2.0cm}>{\centering\arraybackslash}m{2.1cm}}
+\toprule
+\rowcolor{azulprin}
+\color{white}\textbf{Escenario} &
+\color{white}\textbf{\% situ.} &
+\color{white}\textbf{Path Loss} &
+\color{white}$P_{rx}$ &
+\color{white}\textbf{Margen} &
+\color{white}\textbf{Estado} \\
+\midrule
+Despejado (normal)  & 70\% & 135.3\,dB & $-55.3$\,dBm & $+9.7$\,dB  & Viable \checkmark \\
+\rowcolor{grisclaro}
+Lluvia moderada     & 85\% & 141.9\,dB & $-61.9$\,dBm & $+3.1$\,dB  & L\'imite \\
+Lluvia intensa      & 95\% & 150.0\,dB & $-70.0$\,dBm & $-5.0$\,dB  & No viable $\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]\centering
+\begin{minipage}{0.32\textwidth}\centering
+  \includegraphics[width=\textwidth]{radio_mobile_despejado}\\
+  {\small\textbf{Esc.~1: Despejado} (70\%)\\Path Loss 135.3\,dB --- Margen $+9.7$\,dB}
+\end{minipage}\hfill
+\begin{minipage}{0.32\textwidth}\centering
+  \includegraphics[width=\textwidth]{radio_mobile_lluvia_moderada}\\
+  {\small\textbf{Esc.~2: Lluvia moderada} (85\%)\\Path Loss 141.9\,dB --- Margen $+3.1$\,dB}
+\end{minipage}\hfill
+\begin{minipage}{0.32\textwidth}\centering
+  \includegraphics[width=\textwidth]{radio_mobile_lluvia_alta}\\
+  {\small\textbf{Esc.~3: Lluvia intensa} (95\%)\\Path Loss 150.0\,dB --- Margen $-5.0$\,dB}
+\end{minipage}
+\caption{Capturas de Radio Mobile por escenario. N\'otese c\'omo el perfil
+         cambia de verde (Esc.~1, viable) a rojo (Esc.~3, no viable).}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm, height=6.5cm,
+  ybar, bar width=1.8cm,
+  symbolic x coords={Despejado, Moderada, Intensa},
+  xtick=data,
+  xticklabels={Despejado, Lluvia moderada, Lluvia intensa},
+  nodes near coords, nodes near coords style={font=\small\bfseries\color{azulprin}},
+  ylabel={Margen sobre sensibilidad (dB)},
+  title={Margen del enlace por escenario clim\'atico --- Radio Mobile},
+  title style={font=\small\bfseries\color{azulprin}},
+  ymin=-8, ymax=18,
+  grid=major, grid style={dashed,gray!40},
+  enlarge x limits=0.25,
+  axis x line=center,
+  axis y line=left,
+  ytick={-8,-4,0,4,8,12,16},
+]
+\addplot[fill=azulmedio!80, draw=azulprin]
+  coordinates {(Despejado,9.7)(Moderada,3.1)(Intensa,-5.0)};
+\addplot[verdeprin, very thick, dashed, sharp plot, update limits=false]
+  coordinates {(Despejado,15)(Intensa,15)};
+\node[font=\tiny, color=verdeprin, anchor=south west] at (axis cs:Despejado,15) {Meta $\geq15$\,dB};
+\addplot[ambar, very thick, solid, sharp plot, update limits=false]
+  coordinates {(Despejado,0)(Intensa,0)};
+\node[font=\tiny, color=ambar, anchor=north west] at (axis cs:Despejado,0.3) {L\'imite de viabilidad};
+\end{axis}
+\end{tikzpicture}
+\caption{Margen por escenario. El Escenario 3 (lluvia intensa) cae a $-5.0$\,dB: el enlace \textbf{fallar\'ia} bajo esas condiciones.}
+\end{figure}
+
+\subsection{Tabla comparativa: c\'alculo te\'orico vs.\ simulaci\'on (Esc.~1)}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\raggedright}m{4.5cm}>{\centering}m{3.2cm}>{\centering}m{3.2cm}>{\centering\arraybackslash}m{2.5cm}}
+\toprule
+\rowcolor{azulprin}
+\color{white}\textbf{Par\'ametro} &
+\color{white}\textbf{F\'ormula (FSPL)} &
+\color{white}\textbf{Radio Mobile (ITM)} &
+\color{white}\textbf{Diferencia} \\
+\midrule
+Distancia              & $10.83$\,km   & $10.84$\,km   & $\approx 0$ \\
+\rowcolor{grisclaro}
+Path Loss              & $128.41$\,dB  & $135.3$\,dB   & $+6.9$\,dB \\
+$P_{rx}$ (despejado)   & $-47.41$\,dBm & $-55.3$\,dBm  & $-7.9$\,dBm \\
+\rowcolor{grisclaro}
+Margen (despejado)     & $17.59$\,dB   & $9.7$\,dB     & $-7.9$\,dB \\
+Zona de Fresnel        & $r_1=11.83$\,m & $17.9\,F_1$  & Despejada \\
+\rowcolor{grisclaro}
+Azimuth                & ---           & $63.17^\circ$ & ($63.22^\circ$ GE) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\interpretacion[An\'alisis de resultados]{
+La diferencia de $\sim$7\,dB entre FSPL e ITM se debe a que la f\'ormula
+asume espacio libre \emph{ideal}, mientras Radio Mobile modela el terreno
+urbano real, refracci\'on atmosf\'erica y difracci\'on. Los tres escenarios
+muestran la fragilidad del enlace ante condiciones extremas: bajo lluvia
+intensa ($95\%$ de situaciones) el margen cae a $-5.0$\,dB y el enlace
+\textbf{fallar\'ia}. La soluci\'on directa ser\'ia usar antenas de $34$\,dBi
+($+8$\,dB extra), lo que elevar\'ia el margen incluso en lluvia intensa
+a $\approx +3$\,dB, o aumentar la potencia dentro de los l\'imites del IFT.}
+
+\section{Procedimiento ante fallas y monitoreo}
+%% ===========================================================================
+
+\subsection{Diagn\'ostico ante una falla}
+\begin{enumerate}
+  \item Verificar $P_{rx}$ real contra la calculada; una ca\'ida indica
+        desalineaci\'on o nuevo obst\'aculo en la zona de Fresnel.
+  \item Revisar el espectro con \textbf{airView} (analizador integrado del
+        AF-5XHD) para detectar interferencia en el canal.
+  \item Comprobar alineaci\'on con los LED de se\~nal y la funci\'on
+        \textbf{AlignLock} (avisa si la antena se movi\'o por viento o impacto).
+  \item Si hay interferencia, cambiar de canal usando la \emph{Best Frequency}.
+\end{enumerate}
+
+\subsection{Monitoreo continuo}
+\begin{itemize}
+  \item Gesti\'on centralizada v\'ia \textbf{UNMS/UISP}: alarmas de se\~nal baja,
+        p\'erdida de GPS o fallas de Ethernet (\emph{Smart Assistant}).
+  \item Registro hist\'orico de $P_{rx}$, SNR y capacidad para anticipar
+        degradaci\'on (crecimiento de \'arboles, nuevas construcciones).
+  \item En temporada de lluvias, vigilar el margen; si baja de $15$\,dB de
+        forma sostenida, considerar antena de mayor ganancia ($34$\,dBi) o
+        un repetidor.
+\end{itemize}
+
+%% ===========================================================================
+\section{Estimaci\'on de Costos del Enlace}
+%% ===========================================================================
+
+\enunciado[Base de la estimaci\'on]{
+Precios de referencia: tienda oficial Ubiquiti (store.ui.com, 2025).
+AF-5XHD: \textbf{\$429\,USD} por unidad. AF-5G30-S45: \textbf{\$125\,USD} por unidad.
+Tipo de cambio de referencia: \$17.50\,MXN/USD. Los costos de acceso a azotea
+(renta de espacio en Torre Altus o Torre Mayor) \textbf{no est\'an incluidos} ---
+se negocian directamente con cada inmueble y pueden variar ampliamente.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{>{\raggedright}m{5.5cm}>{\centering}m{1.2cm}>{\centering}m{2.8cm}>{\centering}m{2.8cm}>{\centering\arraybackslash}m{2.0cm}}
+\toprule
+\rowcolor{azulprin}
+\color{white}\textbf{Concepto} &
+\color{white}\textbf{Cant.} &
+\color{white}\textbf{P.U. (USD)} &
+\color{white}\textbf{P.U. (MXN)} &
+\color{white}\textbf{Total (USD)} \\
+\midrule
+Radio AF-5XHD & 2 & \$429 & \$7{,}508 & \$858 \\
+\rowcolor{grisclaro}
+Antena AF-5G30-S45 & 2 & \$125 & \$2{,}188 & \$250 \\
+Cables, conectores y protectores & --- & --- & --- & $\sim$\$100 \\
+\rowcolor{grisclaro}
+Soportes y torniller\'ia adicional & --- & --- & --- & $\sim$\$80 \\
+Instalaci\'on profesional (2 sitios) & --- & --- & --- & $\sim$\$800 \\
+\midrule
+\rowcolor{verdeclaro}
+\textbf{Total estimado} & & & \textbf{$\sim$\$35{,}550 MXN} & \textbf{$\sim$\$2{,}088} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Costos recurrentes (anuales)}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\raggedright}m{8cm}>{\centering\arraybackslash}m{5cm}}
+\toprule
+\rowcolor{azulprin}
+\color{white}\textbf{Concepto} & \color{white}\textbf{Costo anual aprox.} \\
+\midrule
+Licencia de software & \$0 (Ubiquiti UNMS/UISP es gratuito) \\
+\rowcolor{grisclaro}
+Licencia de espectro radioel\'ectrico & \$0 (banda libre $5.8$\,GHz) \\
+Consumo el\'ectrico ($\sim$24\,W total) & $\sim$\$200\,MXN/a\~no \\
+\rowcolor{grisclaro}
+Mantenimiento preventivo & $\sim$\$1{,}500--3{,}000\,MXN/a\~no \\
+Renta de espacio en azotea (variable) & \$5{,}000--20{,}000+\,MXN/a\~no por sitio \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\interpretacion[Viabilidad econ\'omica]{
+Con una inversi\'on inicial de $\sim$\$2{,}100\,USD ($\sim$\$36{,}000\,MXN) este
+enlace proporciona m\'as de $1$\,Gbps de capacidad real sin costo de ancho de banda
+mensual. Comparado con
+un enlace de fibra dedicada punto a punto Santa Fe
+puede costar \$8{,}000--15{,}000\,MXN \emph{mensuales} el enlace de microondas
+amortiza la inversi\'on en \textbf{3 a 5 meses} de operaci\'on, convirtiendo el
+costo recurrente en pr\'acticamente solo el mantenimiento y la renta de espacio.}

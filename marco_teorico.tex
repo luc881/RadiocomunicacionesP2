@@ -1,0 +1,253 @@
+% =====================================================================
+%  MARCO TEORICO: ENLACE PUNTO A PUNTO DE MICROONDAS
+%  Conceptos, diseño, Fresnel, calidad y análisis de ingeniería
+% =====================================================================
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section{Conceptos fundamentales}
+%% ═══════════════════════════════════════════════════════════════════════════
+
+\subsection{Ventajas de las microondas frente a la fibra \'optica}
+
+Aunque la fibra \'optica ofrece mayor ancho de banda y menor p\'erdida por
+kil\'ometro, el enlace de microondas tiene ventajas que lo hacen ideal en
+ciertos casos. La principal es que \textbf{no requiere obra civil ni tendido de
+cable}: para conectar dos puntos separados por una avenida, un r\'io o terreno
+irregular, instalar fibra implica permisos, zanjas y costos altos, mientras que
+un enlace de microondas solo necesita dos antenas con l\'inea de vista. Esto lo
+hace mucho m\'as \textbf{r\'apido de desplegar} (d\'ias en lugar de meses) y
+m\'as \textbf{econ\'omico en distancias medias o terrenos complicados}.
+Tambi\'en es la opci\'on natural para llegar a zonas donde la fibra no existe
+(cerros, zonas rurales, edificios aislados). Su desventaja es la sensibilidad al
+clima y a los obst\'aculos, y una capacidad menor que la fibra, pero para un
+enlace dedicado punto a punto resulta una soluci\'on muy eficiente.
+
+\subsection{Rango de frecuencias de las microondas}
+
+Las microondas ocupan aproximadamente el rango de \textbf{1\,GHz a 30\,GHz}
+(algunos autores lo extienden hasta 300\,GHz incluyendo las ondas
+milim\'etricas). En radioenlaces terrestres punto a punto, los rangos m\'as
+usados son:
+
+\begin{itemize}
+  \item \textbf{Bandas libres (sin licencia):} 2.4\,GHz y 5.8\,GHz --- las que
+        usan equipos como Ubiquiti.
+  \item \textbf{Bandas licenciadas:} 6, 11, 18, 23\,GHz --- para operadores con
+        concesi\'on.
+\end{itemize}
+
+\noindent En este proyecto se trabaja en \textbf{5.8\,GHz}, banda libre que
+ofrece buen balance entre alcance y capacidad, t\'ipica de los equipos
+Ubiquiti de uso did\'actico.
+
+\subsection{Por qu\'e es necesaria la L\'inea de Vista (LOS)}
+
+A frecuencias de microondas la se\~nal viaja pr\'acticamente en \textbf{l\'inea
+recta}, como un haz de luz, y casi no se difracta ni rodea obst\'aculos. Por eso
+el transmisor y el receptor deben ``verse'' directamente: cualquier edificio,
+cerro o \'arbol que se interponga bloquea o aten\'ua fuertemente la se\~nal. A
+esto se le llama \textbf{L\'inea de Vista} (\emph{Line of Sight}, LOS) y es un
+requisito obligatorio. No basta con la l\'inea de vista \emph{\'optica} (que se
+vean a simple vista); como se ver\'a en la secci\'on de Fresnel, se necesita
+adem\'as un espacio libre alrededor de esa l\'inea recta.
+
+\subsection{Funci\'on de las antenas en el sistema}
+
+Las antenas cumplen dos funciones clave. Primero, \textbf{convierten} la
+energ\'ia el\'ectrica de la se\~nal en ondas electromagn\'eticas que viajan por
+el aire (en transmisi\'on) y viceversa (en recepci\'on). Segundo, y muy
+importante en microondas, \textbf{concentran la energ\'ia en una direcci\'on}
+(las antenas parab\'olicas son altamente direccionales): en lugar de radiar en
+todas direcciones, enfocan el haz hacia la antena receptora, lo que aumenta
+enormemente la potencia \'util que llega al otro extremo. Esa concentraci\'on se
+mide como \textbf{ganancia de antena}, y es lo que permite cerrar enlaces de
+muchos kil\'ometros con potencias de transmisi\'on bajas.
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section{Dise\~no del enlace}
+%% ═══════════════════════════════════════════════════════════════════════════
+
+\subsection{Par\'ametros necesarios para el enlace}
+
+Para dise\~nar un enlace punto a punto se necesitan, como m\'inimo: la
+\textbf{frecuencia de operaci\'on} ($f$), la \textbf{distancia entre estaciones}
+($d$), la \textbf{potencia de transmisi\'on} ($P_{tx}$), la \textbf{ganancia de
+las antenas} ($G_{tx}$, $G_{rx}$), las \textbf{p\'erdidas en cables y
+conectores}, la \textbf{sensibilidad del receptor} ($S_{rx}$), el
+\textbf{margen de desvanecimiento} y el \textbf{despeje de la zona de Fresnel}.
+Con estos datos se construye el balance de potencia que determina si el enlace
+es viable.
+
+\subsection{C\'omo influye la distancia en la potencia recibida}
+
+La distancia es el factor que m\'as degrada la se\~nal. A medida que la onda se
+aleja del transmisor, su energ\'ia se dispersa sobre una superficie cada vez
+mayor, por lo que la potencia disponible en cualquier punto disminuye. Esta
+p\'erdida \textbf{no es lineal sino cuadr\'atica con la distancia}: la potencia
+recibida cae proporcional a $1/d^2$. En t\'erminos pr\'acticos, \textbf{al
+duplicar la distancia la potencia no se reduce a la mitad, sino a una cuarta
+parte}.
+
+\subsection{Qu\'e es la p\'erdida en espacio libre (FSPL)}
+
+El \emph{Free Space Path Loss} es la atenuaci\'on que sufre la se\~nal solo por
+viajar por el espacio, \emph{aun sin ning\'un obst\'aculo}; es la p\'erdida en el
+caso ideal. Depende \'unicamente de la \textbf{distancia} y la
+\textbf{frecuencia}: a mayor distancia, mayor p\'erdida; a mayor frecuencia,
+tambi\'en mayor p\'erdida. Se expresa en decibeles y suele ser el t\'ermino m\'as
+grande del balance de potencia:
+
+\formula{L_{FSPL} = 32.45 + 20\log_{10}(d_{\mathrm{km}}) + 20\log_{10}(f_{\mathrm{MHz}})}
+
+\subsection{Factores que afectan el Link Budget}
+
+El \textbf{link budget} es la ``contabilidad'' de toda la potencia del enlace:
+se suman las ganancias y se restan las p\'erdidas para saber con cu\'anta se\~nal
+llega al receptor.
+
+\begin{itemize}
+  \item \textbf{Suman:} potencia de transmisi\'on, ganancia de la antena
+        transmisora y ganancia de la antena receptora.
+  \item \textbf{Restan:} p\'erdida en espacio libre (FSPL), p\'erdidas en cables
+        y conectores, absorci\'on atmosf\'erica y lluvia, y p\'erdidas por
+        obstrucci\'on si la zona de Fresnel no est\'a despejada.
+\end{itemize}
+
+\formula{P_{rx} = P_{tx} + G_{tx} + G_{rx} - L_{FSPL} - L_{c} - L_{atm}}
+
+\noindent Si $P_{rx}$ queda por encima de la sensibilidad del receptor, con
+margen suficiente, el enlace es viable.
+
+\subsection{Por qu\'e es importante la ganancia de antena}
+
+La ganancia de antena es, muchas veces, \textbf{lo que hace posible el enlace}.
+Como concentra la se\~nal en un haz angosto, una antena de alta ganancia
+``regala'' decibeles tanto en transmisi\'on como en recepci\'on sin gastar
+energ\'ia extra. Por ejemplo, una antena de 30\,dBi aporta 30\,dB al balance en
+cada extremo (60\,dB entre las dos), lo que compensa gran parte de la p\'erdida
+por distancia. La contraparte es que, al ser tan direccionales, requieren un
+\textbf{alineamiento muy preciso}.
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section{Zona de Fresnel}
+%% ═══════════════════════════════════════════════════════════════════════════
+
+\subsection{La primera zona de Fresnel}
+
+Cuando una onda viaja entre dos antenas, no toda la energ\'ia va por la l\'inea
+recta: una parte importante viaja por un volumen \textbf{elipsoidal} alrededor
+de esa l\'inea. La \textbf{primera zona de Fresnel} es el m\'as interno e
+importante de esos elipsoides, y concentra la mayor parte de la energ\'ia. Su
+radio es m\'aximo en el punto medio del enlace y se reduce hacia los extremos.
+Para que el enlace funcione bien, ese elipsoide debe estar \textbf{libre de
+obst\'aculos}.
+
+\subsection{Zona despejada o no: en qu\'e influye}
+
+El criterio pr\'actico de ingenier\'ia es que \textbf{al menos el 60\,\% de la
+primera zona de Fresnel debe estar despejado} para que la p\'erdida sea m\'inima.
+Si un obst\'aculo (un edificio, un \'arbol, el suelo) invade la zona, la se\~nal
+se aten\'ua por difracci\'on \textbf{aunque las antenas se vean}. Conforme el
+obst\'aculo entra m\'as, la p\'erdida sube r\'apidamente: del orden de 6, 16,
+20\,dB o m\'as. Por eso muchas veces se deben \textbf{elevar las antenas} o usar
+repetidores (saltos).
+
+\subsection{Diferencia entre zona de Fresnel y l\'inea de vista \'optica}
+
+\resultado[Distinci\'on clave]{
+\textbf{L\'inea de vista \'optica:} la l\'inea recta visual entre las dos
+antenas (que se vean a simple vista).\\[4pt]
+\textbf{Zona de Fresnel:} el volumen tridimensional (elipsoidal) alrededor de
+esa l\'inea que debe estar libre de obst\'aculos.}
+
+\noindent Se puede tener l\'inea de vista \'optica perfecta y aun as\'i un mal
+enlace, si un obst\'aculo (una azotea, la copa de un \'arbol, el propio terreno)
+invade la zona de Fresnel por debajo o por un costado de la l\'inea visual. En
+radiofrecuencia importa el despeje de Fresnel, no solo el despeje \'optico.
+\newpage
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section{Calidad del enlace}
+%% ═══════════════════════════════════════════════════════════════════════════
+
+\subsection{Relaci\'on se\~nal a ruido (SNR)}
+
+La \textbf{SNR} (\emph{Signal-to-Noise Ratio}) compara la potencia de la se\~nal
+\'util contra la potencia del ruido de fondo, y se expresa en dB. Es uno de los
+indicadores m\'as importantes de la calidad: cuanto \textbf{mayor} sea la SNR,
+m\'as limpia es la se\~nal y mayor velocidad de datos se puede alcanzar. Una SNR
+baja obliga al equipo a usar modulaciones m\'as robustas pero m\'as lentas, o
+directamente provoca errores y ca\'idas. En entornos urbanos como la CDMX el
+ruido de fondo (interferencia de otros equipos en 2.4/5.8\,GHz) es alto, por lo
+que mantener buena SNR es un reto y una raz\'on para usar antenas direccionales.
+
+\subsection{Confiabilidad (disponibilidad del enlace)}
+
+La \textbf{confiabilidad} se mide como \textbf{disponibilidad}: el porcentaje del
+tiempo que el enlace funciona correctamente. En ingenier\'ia de enlaces se busca
+t\'ipicamente una disponibilidad del \textbf{99.99\,\%} ($\approx$52 minutos de
+ca\'ida al a\~no). Esto se logra dise\~nando con margen suficiente: si el enlace
+solo funciona en d\'ias perfectos, no es confiable. La confiabilidad depende
+directamente del \textbf{margen de desvanecimiento}, de la calidad del despeje
+de Fresnel y de la robustez ante el clima.
+
+\subsection{Condiciones atmosf\'ericas}
+
+La atm\'osfera afecta al enlace de varias formas:
+\begin{itemize}
+  \item \textbf{Lluvia:} factor m\'as cr\'itico desde 5.8\,GHz hacia arriba; las
+        gotas absorben y dispersan la se\~nal (\emph{rain fade}). A mayor
+        frecuencia, peor.
+  \item \textbf{Variaci\'on del \'indice de refracci\'on (factor $k$):} el aire
+        dobla ligeramente la trayectoria de la onda; en d\'ias calurosos o con
+        capas de humedad puede curvarse, cambiando el despeje efectivo.
+  \item \textbf{Temperatura y humedad:} producen desvanecimientos por
+        multitrayectoria y conducto.
+\end{itemize}
+
+\noindent Para la CDMX, la lluvia de temporada es el principal factor
+atmosf\'erico; por ello se dise\~na con margen de desvanecimiento suficiente y se
+eval\'uan tres escenarios clim\'aticos.
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section{An\'alisis de ingenier\'ia (conceptual)}
+%% ═══════════════════════════════════════════════════════════════════════════
+
+\subsection{Si se duplica la distancia}
+
+Como la potencia cae con $1/d^2$, al duplicar la distancia la potencia recibida
+se reduce a una cuarta parte. En decibeles, duplicar la distancia agrega
+exactamente $20\log_{10}(2)\approx 6$\,dB de p\'erdida. El costo de alejarse crece
+r\'apido; por eso las distancias largas obligan a m\'as potencia, m\'as ganancia
+de antena o un repetidor intermedio.
+
+\subsection{Modificaci\'on de la frecuencia de operaci\'on}
+
+\textbf{Subir la frecuencia} aumenta la FSPL (duplicar $f$ agrega otros
+$\approx 6$\,dB), reduce el radio de la zona de Fresnel ($r_1 \propto 1/\sqrt{f}$)
+y aumenta la sensibilidad a la lluvia; a cambio, permite antenas m\'as
+peque\~nas y mayor ancho de banda. \textbf{Bajar la frecuencia} reduce
+p\'erdidas y mejora el alcance, pero exige antenas m\'as grandes y suele estar
+m\'as congestionada. Es siempre un compromiso de dise\~no.
+
+\subsection{Qu\'e sucede en frecuencias altas}
+
+En frecuencias altas (ondas milim\'etricas, 24\,GHz o m\'as) hay mayor p\'erdida
+en espacio libre, mucha m\'as atenuaci\'on por lluvia y gases atmosf\'ericos, y
+zonas de Fresnel muy delgadas. Por eso se reservan para \textbf{enlaces cortos
+de muy alta capacidad} (\emph{last mile}, backhaul urbano de pocos km), donde el
+gran ancho de banda compensa el corto alcance.
+
+\subsection{Aplicaciones reales de los enlaces de microondas}
+
+\begin{itemize}
+  \item \textbf{Backhaul de telefon\'ia m\'ovil:} conectar torres celulares
+        entre s\'i o con la red central.
+  \item \textbf{Interconexi\'on de sucursales} de una empresa sin pagar fibra
+        dedicada.
+  \item \textbf{Internet a zonas rurales o de dif\'icil acceso} (WISP).
+  \item \textbf{Enlaces temporales} para eventos, emergencias o desastres.
+  \item \textbf{Conexi\'on de edificios} dentro de una ciudad (como el caso
+        Santa Fe $\rightarrow$ Centro de este proyecto).
+  \item \textbf{Respaldo (redundancia)} de enlaces de fibra.
+\end{itemize}
